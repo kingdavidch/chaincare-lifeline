@@ -1,0 +1,37 @@
+{
+  "name": "chaincare-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for ChainCare blockchain healthcare system",
+  "scripts": {
+    "compile": "hardhat compile && npm run copy-abis",
+    "copy-abis": "mkdir -p backend/abis && cp artifacts/contracts/PatientRecords.sol/PatientRecords.json backend/abis/ && cp artifacts/contracts/AccessControl.sol/AccessControl.json backend/abis/ && cp artifacts/contracts/ConsentManagement.sol/ConsentManagement.json backend/abis/ && cp artifacts/contracts/AuditLog.sol/AuditLog.json backend/abis/",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:polygon": "hardhat run scripts/deploy.js --network polygon",
+    "node": "hardhat node",
+    "clean": "hardhat clean",
+    "coverage": "hardhat coverage"
+  },
+  "keywords": [
+    "blockchain",
+    "healthcare",
+    "smart-contracts",
+    "ethereum",
+    "solidity"
+  ],
+  "author": "ChainCare Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "hardhat": "^2.19.2",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5",
+    "@openzeppelin/contracts": "^5.0.1"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "ethers": "^6.8.0"
+  }
+}
